@@ -1,0 +1,228 @@
+/* ============================================================
+ * 雁航 SkyWing GCS — 实机操控视图样式 (live.css)
+ * 复用 style.css 的设计变量与基础组件; 仅补充实机模式专属布局
+ * ============================================================ */
+
+/* ================= 视图切换 ================= */
+#liveApp { display: none; }
+body.live #app { display: none; }
+body.live #liveApp {
+  display: grid;
+  height: 100vh;
+  grid-template-rows: 58px minmax(0, 1fr) 30px;
+}
+
+#lvMap {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; display: block;
+  touch-action: none; cursor: grab;
+}
+#lvStage.panning #lvMap { cursor: grabbing; }
+
+/* ================= 左栏补充 ================= */
+.lv-coords .coord { align-items: flex-start; }
+.lv-coords .coord .cd {
+  width: 24px; height: 24px; flex: none; border-radius: 7px;
+  display: grid; place-items: center;
+  font: 700 10.5px var(--mono); color: #9beaff;
+  background: rgba(79, 216, 255, 0.1);
+  border: 1px solid rgba(79, 216, 255, 0.34);
+}
+.lv-coords .coord .cd.home { color: #9beaff; }
+.lv-coords .coord .cd.drop { color: #ffc877; background: rgba(255, 182, 77, 0.1); border-color: rgba(255, 182, 77, 0.38); }
+.lv-coords .coord > div { min-width: 0; flex: 1; }
+.lv-coords .coord b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-coords .coord small {
+  display: block; margin-top: 2px;
+  font: 500 9.5px var(--mono); color: var(--faint);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.lv-input {
+  height: 29px; width: 100%; min-width: 0;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(122, 162, 220, 0.18);
+  border-radius: 8px;
+  color: var(--ink); font: 500 11px var(--mono);
+  outline: none; transition: border-color 0.15s, background 0.15s;
+}
+.lv-input:hover { border-color: rgba(140, 185, 240, 0.32); }
+.lv-input:focus { border-color: rgba(79, 216, 255, 0.55); background: rgba(79, 216, 255, 0.06); }
+.lv-input::placeholder { color: var(--faint); font-family: var(--font); font-size: 10.5px; }
+
+.lv-search { display: flex; gap: 6px; margin: 8px 0 9px; }
+.lv-search .btn { height: 29px; padding: 0 11px; flex: none; font-size: 11px; }
+
+.lv-seg { display: flex; width: 100%; }
+.lv-seg button { flex: 1; text-align: center; height: 24px; }
+
+.lv-row { display: flex; gap: 6px; margin-top: 6px; }
+.lv-row > * { flex: 1; min-width: 0; }
+.lv-row .btn { height: 30px; font-size: 11px; padding: 0 6px; white-space: nowrap; }
+.lv-row-top { margin-top: 8px; }
+
+.lv-stats { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+
+.lv-hint { font-size: 10.5px; line-height: 1.6; color: var(--mut); margin-top: 7px; }
+.lv-hint b { color: var(--ink2); font-weight: 600; }
+.lv-hint.err { color: #ff96a2; }
+.lv-hint code { font-size: 10px; }
+
+.lv-fence-list { display: flex; flex-direction: column; gap: 5px; max-height: 168px; overflow-y: auto; }
+.lv-fence {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(122, 162, 220, 0.11);
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.lv-fence:hover { border-color: rgba(79, 216, 255, 0.34); background: rgba(79, 216, 255, 0.05); }
+.lv-fence .ico {
+  width: 22px; height: 22px; flex: none; border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 10px; color: #ff96a2;
+  background: rgba(255, 98, 116, 0.1);
+  border: 1px solid rgba(255, 98, 116, 0.36);
+}
+.lv-fence .main { flex: 1; min-width: 0; }
+.lv-fence .main b { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-fence .main em { display: block; font-style: normal; font: 500 9.5px var(--mono); color: var(--faint); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-fence .del {
+  width: 22px; height: 22px; flex: none; border-radius: 6px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--mut); font-size: 13px; line-height: 1;
+  display: grid; place-items: center;
+}
+.lv-fence .del:hover { color: #ff96a2; border-color: rgba(255, 98, 116, 0.45); background: rgba(255, 98, 116, 0.1); }
+
+/* ================= 地图叠加控件 ================= */
+.lv-scale {
+  position: absolute; right: 58px; bottom: 128px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 7px; border-radius: 6px;
+  background: rgba(8, 16, 29, 0.72);
+  border: 1px solid var(--line);
+  font: 600 10px var(--mono); color: var(--ink2);
+  pointer-events: none; backdrop-filter: blur(6px);
+}
+.lv-scale i {
+  display: block; height: 7px; width: 80px; flex: none;
+  border: 1.5px solid #cfe4f8; border-top: none;
+}
+
+/* ================= 右栏补充 ================= */
+.lv-conn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 9px; margin-bottom: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(122, 162, 220, 0.1);
+  font: 500 10.5px var(--mono); color: var(--mut);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lv-conn.on { color: #8de8ff; border-color: rgba(79, 216, 255, 0.34); background: rgba(79, 216, 255, 0.06); }
+.lv-conn.on .pdot { background: var(--cyan); box-shadow: 0 0 0 3px rgba(79, 216, 255, 0.18); }
+.lv-conn.lost { color: #ff96a2; border-color: rgba(255, 98, 116, 0.4); background: rgba(255, 98, 116, 0.07); }
+.lv-conn.lost .pdot { background: var(--red); }
+.lv-conn.warn { color: #ffcd82; border-color: rgba(255, 182, 77, 0.36); background: rgba(255, 182, 77, 0.06); }
+.lv-conn.warn .pdot { background: var(--amber); }
+
+.lv-mode-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+.lv-mode-row .select-wrap { flex: 1; min-width: 0; width: auto; }
+.lv-mode-row .select-wrap select { width: 100%; height: 30px; font-size: 11.5px; }
+.lv-mode-row .btn { height: 30px; flex: none; font-size: 11px; padding: 0 10px; }
+
+.lv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.lv-grid2 .btn { height: 31px; font-size: 11px; padding: 0 6px; white-space: nowrap; }
+
+.lv-takeoff-row { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+.lv-takeoff-row label { font-size: 11px; color: var(--ink2); flex: none; }
+.lv-takeoff-row label small { color: var(--mut); font-size: 9.5px; }
+.lv-takeoff-row input { width: 62px; flex: none; text-align: center; }
+.lv-takeoff-row .btn { flex: 1; height: 30px; font-size: 11px; }
+
+.lv-param-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.lv-param-row label { font: 600 10.5px var(--mono); color: var(--ink2); white-space: nowrap; }
+.lv-param-row label small { font: 500 9.5px var(--font); color: var(--mut); margin-left: 3px; }
+.lv-param-row input { width: 86px; flex: none; text-align: right; }
+
+.lv-mission { max-height: 190px; }
+.lv-log { height: 150px; }
+
+#lvOrbArrow { transform-origin: 22px 22px; transition: transform 0.18s linear; }
+#lvOrbRing { transition: stroke-dashoffset 0.4s linear, stroke 0.3s; }
+
+/* ================= 连接弹窗 ================= */
+.conn-panel { width: min(700px, 100%); }
+.conn-body { padding-top: 14px; }
+.conn-opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.conn-opt {
+  position: relative;
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(122, 162, 220, 0.14);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.conn-opt:hover { border-color: rgba(122, 170, 235, 0.34); background: rgba(255, 255, 255, 0.035); }
+.conn-opt.on { border-color: rgba(79, 216, 255, 0.55); background: rgba(79, 216, 255, 0.07); box-shadow: 0 0 0 1px rgba(79, 216, 255, 0.18) inset; }
+.conn-opt.disabled { opacity: 0.42; pointer-events: none; }
+.conn-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.conn-opt .radio {
+  width: 15px; height: 15px; flex: none; margin-top: 2px; border-radius: 50%;
+  border: 1.5px solid rgba(140, 180, 230, 0.42);
+  display: grid; place-items: center;
+}
+.conn-opt.on .radio { border-color: var(--cyan); }
+.conn-opt.on .radio::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px rgba(79, 216, 255, 0.7); }
+.conn-opt .ico {
+  width: 32px; height: 32px; flex: none; border-radius: 9px;
+  display: grid; place-items: center;
+  background: rgba(79, 216, 255, 0.09);
+  border: 1px solid rgba(79, 216, 255, 0.24);
+  color: #8de8ff;
+}
+.conn-opt .ico svg { width: 18px; height: 18px; }
+.conn-opt .main { flex: 1; min-width: 0; }
+.conn-opt .main b { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink); }
+.conn-opt .main b em {
+  font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em;
+  color: #74f0c4; background: rgba(63, 224, 162, 0.1);
+  border: 1px solid rgba(63, 224, 162, 0.32);
+  padding: 1px 7px; border-radius: 999px;
+}
+.conn-opt .main span { display: block; margin-top: 3px; font-size: 11px; line-height: 1.6; color: var(--mut); }
+
+.conn-field { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.022); border: 1px dashed rgba(122, 162, 220, 0.2); }
+.conn-field[hidden] { display: none; }
+.conn-field p { font-size: 11.5px; line-height: 1.7; color: var(--ink2); }
+.conn-field p b { color: #9beaff; font-family: var(--mono); font-weight: 600; }
+.conn-field .field-row { margin: 0 0 6px; }
+.conn-field .field-row:last-child { margin-bottom: 0; }
+.conn-field .field-row label { flex: none; }
+.conn-field .field-row .lv-input { width: 230px; flex: none; }
+.conn-field .field-row .select-wrap.sm { width: 120px; }
+.conn-field .field-row .select-wrap select { width: 100%; }
+.conn-field .lv-hint { margin-top: 6px; }
+
+.conn-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.conn-foot .lv-hint { margin: 0; flex: 1; min-width: 0; color: #ff96a2; word-break: break-word; }
+.conn-foot > div { display: flex; gap: 8px; flex: none; }
+.conn-foot .btn { height: 32px; padding: 0 14px; }
+
+/* ================= 响应式 ================= */
+@media (max-width: 1360px) {
+  .lv-grid2 .btn { font-size: 10.5px; }
+}
+@media (max-width: 1040px) {
+  body.live #liveApp { height: auto; min-height: 100vh; grid-template-rows: auto auto auto; }
+  .lv-scale { bottom: 122px; }
+}
+@media (max-width: 720px) {
+  .conn-opt { padding: 9px 10px; }
+  .conn-field .field-row { flex-wrap: wrap; }
+  .conn-field .field-row .lv-input { width: 100%; }
+}

@@ -1,0 +1,450 @@
+{
+ "generator": "pymavlink 2.4.50 / ardupilotmega v2.0",
+ "cases": [
+  {
+   "name": "HEARTBEAT",
+   "msgid": 0,
+   "crcExtra": 50,
+   "baseLen": 9,
+   "seq": 3,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "custom_mode": 393218,
+    "type": 2,
+    "autopilot": 3,
+    "base_mode": 81,
+    "system_status": 4,
+    "mavlink_version": 3
+   },
+   "v2": "fd09000003ffbe0000000200060002035104030e09",
+   "v1": "fe0903ffbe000200060002035104036579"
+  },
+  {
+   "name": "SYS_STATUS",
+   "msgid": 1,
+   "crcExtra": 124,
+   "baseLen": 31,
+   "seq": 10,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "onboard_control_sensors_present": 4294967295,
+    "onboard_control_sensors_enabled": 4294967295,
+    "onboard_control_sensors_health": 4294967295,
+    "load": 250,
+    "voltage_battery": 16800,
+    "current_battery": 123,
+    "drop_rate_comm": 0,
+    "errors_comm": 0,
+    "errors_count1": 0,
+    "errors_count2": 0,
+    "errors_count3": 0,
+    "errors_count4": 0,
+    "battery_remaining": 76
+   },
+   "v2": "fd1f00000affbe010000fffffffffffffffffffffffffa00a0417b000000000000000000000000004c7df5"
+  },
+  {
+   "name": "SET_MODE",
+   "msgid": 11,
+   "crcExtra": 89,
+   "baseLen": 6,
+   "seq": 17,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "base_mode": 217,
+    "custom_mode": 3
+   },
+   "v2": "fd06000011ffbe0b00000300000001d9589c"
+  },
+  {
+   "name": "PARAM_REQUEST_LIST",
+   "msgid": 21,
+   "crcExtra": 159,
+   "baseLen": 2,
+   "seq": 24,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1
+   },
+   "v2": "fd02000018ffbe1500000101d640"
+  },
+  {
+   "name": "PARAM_VALUE",
+   "msgid": 22,
+   "crcExtra": 220,
+   "baseLen": 25,
+   "seq": 31,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "param_value": 900.0,
+    "param_count": 1200,
+    "param_index": 37,
+    "param_id": "WPNAV_SPEED",
+    "param_type": 9
+   },
+   "v2": "fd1900001fffbe16000000006144b004250057504e41565f535045454400000000000928ef"
+  },
+  {
+   "name": "PARAM_SET",
+   "msgid": 23,
+   "crcExtra": 168,
+   "baseLen": 23,
+   "seq": 38,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "param_value": 900.0,
+    "target_system": 1,
+    "target_component": 1,
+    "param_id": "WPNAV_SPEED",
+    "param_type": 9
+   },
+   "v2": "fd17000026ffbe17000000006144010157504e41565f5350454544000000000009219a"
+  },
+  {
+   "name": "GPS_RAW_INT",
+   "msgid": 24,
+   "crcExtra": 24,
+   "baseLen": 30,
+   "seq": 45,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "time_usec": 123456789,
+    "fix_type": 3,
+    "lat": 399608000,
+    "lon": 1163597000,
+    "alt": 45000,
+    "eph": 120,
+    "epv": 150,
+    "vel": 250,
+    "cog": 12000,
+    "satellites_visible": 14
+   },
+   "v2": "fd1e00002dffbe18000015cd5b0700000000c088d117c8145b45c8af000078009600fa00e02e030e065c"
+  },
+  {
+   "name": "ATTITUDE",
+   "msgid": 30,
+   "crcExtra": 39,
+   "baseLen": 28,
+   "seq": 52,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "time_boot_ms": 1000,
+    "roll": 0.01,
+    "pitch": 0.02,
+    "yaw": 1.5,
+    "rollspeed": 0.0,
+    "pitchspeed": 0.0,
+    "yawspeed": 0.1
+   },
+   "v2": "fd1c000034ffbe1e0000e80300000ad7233c0ad7a33c0000c03f0000000000000000cdcccc3d2372"
+  },
+  {
+   "name": "GLOBAL_POSITION_INT",
+   "msgid": 33,
+   "crcExtra": 104,
+   "baseLen": 28,
+   "seq": 59,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "time_boot_ms": 2000,
+    "lat": 399608123,
+    "lon": 1163597456,
+    "alt": 50123,
+    "relative_alt": 45123,
+    "vx": 250,
+    "vy": -130,
+    "vz": 12,
+    "hdg": 9012
+   },
+   "v2": "fd1c00003bffbe210000d00700003b89d11790165b45cbc3000043b00000fa007eff0c00342396ab"
+  },
+  {
+   "name": "MISSION_REQUEST",
+   "msgid": 40,
+   "crcExtra": 230,
+   "baseLen": 4,
+   "seq": 66,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 255,
+    "target_component": 190,
+    "seq": 3
+   },
+   "v2": "fd04000042ffbe2800000300ffbe2796"
+  },
+  {
+   "name": "MISSION_CURRENT",
+   "msgid": 42,
+   "crcExtra": 28,
+   "baseLen": 2,
+   "seq": 73,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "seq": 2
+   },
+   "v2": "fd01000049ffbe2a00000259dc"
+  },
+  {
+   "name": "MISSION_REQUEST_LIST",
+   "msgid": 43,
+   "crcExtra": 132,
+   "baseLen": 2,
+   "seq": 80,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1
+   },
+   "v2": "fd02000050ffbe2b000001015f89"
+  },
+  {
+   "name": "MISSION_COUNT",
+   "msgid": 44,
+   "crcExtra": 221,
+   "baseLen": 4,
+   "seq": 87,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1,
+    "count": 7
+   },
+   "v2": "fd04000057ffbe2c000007000101b17d"
+  },
+  {
+   "name": "MISSION_CLEAR_ALL",
+   "msgid": 45,
+   "crcExtra": 232,
+   "baseLen": 2,
+   "seq": 94,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1
+   },
+   "v2": "fd0200005effbe2d000001011ae3"
+  },
+  {
+   "name": "MISSION_ITEM_REACHED",
+   "msgid": 46,
+   "crcExtra": 11,
+   "baseLen": 2,
+   "seq": 101,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "seq": 4
+   },
+   "v2": "fd01000065ffbe2e000004354c"
+  },
+  {
+   "name": "MISSION_ACK",
+   "msgid": 47,
+   "crcExtra": 153,
+   "baseLen": 3,
+   "seq": 108,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1,
+    "type": 0
+   },
+   "v2": "fd0200006cffbe2f00000101151a"
+  },
+  {
+   "name": "MISSION_REQUEST_INT",
+   "msgid": 51,
+   "crcExtra": 196,
+   "baseLen": 4,
+   "seq": 115,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 255,
+    "target_component": 190,
+    "seq": 5
+   },
+   "v2": "fd04000073ffbe3300000500ffbee595"
+  },
+  {
+   "name": "REQUEST_DATA_STREAM",
+   "msgid": 66,
+   "crcExtra": 148,
+   "baseLen": 6,
+   "seq": 122,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1,
+    "req_stream_id": 0,
+    "req_message_rate": 4,
+    "start_stop": 1
+   },
+   "v2": "fd0600007affbe4200000400010100016a7b"
+  },
+  {
+   "name": "MISSION_ITEM_INT",
+   "msgid": 73,
+   "crcExtra": 38,
+   "baseLen": 37,
+   "seq": 129,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "param1": 0.0,
+    "param2": 0.0,
+    "param3": 0.0,
+    "param4": 0.0,
+    "x": 399675300,
+    "y": 1163605100,
+    "z": 60.0,
+    "seq": 3,
+    "command": 16,
+    "target_system": 1,
+    "target_component": 1,
+    "frame": 3,
+    "current": 0,
+    "autocontinue": 1
+   },
+   "v2": "fd25000081ffbe49000000000000000000000000000000000000a48fd2176c345b4500007042030010000101030001990b"
+  },
+  {
+   "name": "VFR_HUD",
+   "msgid": 74,
+   "crcExtra": 20,
+   "baseLen": 20,
+   "seq": 136,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "airspeed": 0.0,
+    "groundspeed": 8.5,
+    "alt": 412.25,
+    "climb": 1.25,
+    "heading": 271,
+    "throttle": 55
+   },
+   "v2": "fd13000088ffbe4a000000000000000008410020ce430000a03f0f0137e4a5"
+  },
+  {
+   "name": "COMMAND_LONG",
+   "msgid": 76,
+   "crcExtra": 152,
+   "baseLen": 33,
+   "seq": 143,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1,
+    "command": 183,
+    "confirmation": 0,
+    "param1": 9.0,
+    "param2": 1900.0,
+    "param3": 0.0,
+    "param4": 0.0,
+    "param5": 0.0,
+    "param6": 0.0,
+    "param7": 0.0
+   },
+   "v2": "fd2000008fffbe4c0000000010410080ed440000000000000000000000000000000000000000b7000101edc5",
+   "v1": "fe218fffbe4c000010410080ed440000000000000000000000000000000000000000b700010100d6de"
+  },
+  {
+   "name": "COMMAND_LONG",
+   "msgid": 76,
+   "crcExtra": 152,
+   "baseLen": 33,
+   "seq": 150,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1,
+    "command": 400,
+    "confirmation": 0,
+    "param1": 1.0,
+    "param2": 21196.0,
+    "param3": 0.0,
+    "param4": 0.0,
+    "param5": 0.0,
+    "param6": 0.0,
+    "param7": 0.0
+   },
+   "v2": "fd20000096ffbe4c00000000803f0098a5460000000000000000000000000000000000000000900101011edf"
+  },
+  {
+   "name": "COMMAND_ACK",
+   "msgid": 77,
+   "crcExtra": 143,
+   "baseLen": 3,
+   "seq": 157,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "command": 183,
+    "result": 0
+   },
+   "v2": "fd0100009dffbe4d0000b7474c"
+  },
+  {
+   "name": "MISSION_ITEM",
+   "msgid": 39,
+   "crcExtra": 254,
+   "baseLen": 37,
+   "seq": 164,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "target_system": 1,
+    "target_component": 1,
+    "seq": 3,
+    "frame": 3,
+    "command": 16,
+    "current": 0,
+    "autocontinue": 1,
+    "param1": 0.0,
+    "param2": 0.0,
+    "param3": 0.0,
+    "param4": 0.0,
+    "x": 39.96753,
+    "y": 116.36051,
+    "z": 60.0
+   },
+   "v2": "fd250000a4ffbe27000000000000000000000000000000000000c0de1f4295b8e842000070420300100001010300017b3d"
+  },
+  {
+   "name": "STATUSTEXT",
+   "msgid": 253,
+   "crcExtra": 83,
+   "baseLen": 51,
+   "seq": 171,
+   "sysid": 255,
+   "compid": 190,
+   "fields": {
+    "severity": 6,
+    "text": "PreArm: GPS global position unavailable"
+   },
+   "v2": "fd280000abffbefd00000650726541726d3a2047505320676c6f62616c20706f736974696f6e20756e617661696c61626c653845"
+  }
+ ]
+}

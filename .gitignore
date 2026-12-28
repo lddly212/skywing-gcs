@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# 测试运行产物（浏览器 profile、临时文件、日志输出）
+tests/.edge-profile*/
+tests/tmp/
+tests/*.out
+tests/downloads/
+tests/tools/probe-*
+tests/shots/probe-*
+tests/shots/downloads/
+
+# 编辑器与本地配置
+.vscode/
+.idea/
+*.local
