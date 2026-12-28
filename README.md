@@ -317,4 +317,9 @@ python skywing-gcs/tests/tools/make_mavlink_vectors.py
 ## 说明
 
 - 地图瓦片来自 Esri（`World_Imagery`、`Canvas/World_Dark_Gray_Base`），版权归 Esri 及其数据提供方（HERE、Garmin、OpenStreetMap 贡献者等）所有，使用时请遵守 Esri 服务条款；本项目代码不包含任何瓦片数据。
-- 本项目暂未附带开源许可证文件；如需使用代码，请先联系项目组。
+
+---
+
+## 许可
+
+本项目以 **MIT License** 开源，详见 [LICENSE](LICENSE)。你可以自由使用、修改、分发本项目代码（包括商业用途），只需保留版权声明与许可声明。
